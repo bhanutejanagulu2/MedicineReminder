@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Caregivers</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+</head>
+<body>
+  <h2>Manage Caregivers</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, message in messages %}
+          <li style="color:{% if category == 'danger' %}red{% else %}green{% endif %};">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    <label for="email">Add Caregiver (email):</label><br>
+    <input type="email" name="email" id="email" placeholder="caregiver@example.com" required>
+    <button type="submit" class="btn btn-primary">Add</button>
+  </form>
+
+  <hr>
+  <h3>Linked Caregivers</h3>
+  {% if links %}
+    <ul>
+      {% for l in links %}
+        <li>👤 {{ l.caregiver.email }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No caregivers linked yet.</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('dashboard') }}">← Back to Dashboard</a></p>
+</body>
+</html>
